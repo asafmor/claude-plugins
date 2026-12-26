@@ -18,7 +18,7 @@ A marketplace of Claude Code plugins.
 
 - **[travel](./plugins/travel)** — adds `/trail-researcher` for deep, current, source-backed trail and route planning reports.
 
-- **[visuals](./plugins/visuals)** — adds `/codex-image-gen` for generating and post-processing images with the Codex CLI, and `/remotion-videos` for trailers, promos and social clips rendered with Remotion.
+- **[visuals](./plugins/visuals)** — adds `/codex-image-gen` for generating and post-processing images with the Codex CLI, `/remotion-videos` for trailers, promos and social clips rendered with Remotion, and `/photo-cutouts` for cutting people, animals and objects out of photos on your own computer.
 
 - **[review-tools](./plugins/review-tools)** — adds `/open-code-review` for running OpenCodeReview (`ocr`) on commits, branches or the whole repo with the right flags, and triaging its findings into fixes and reasoned rejections.
 
