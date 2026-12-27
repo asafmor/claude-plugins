@@ -16,7 +16,7 @@ A marketplace of Claude Code plugins.
 
 - **[graphify](./plugins/graphify)** — indexes a repo into a queryable knowledge graph and adds `/graphify-init` and `/graphify-research` skills for coding agents.
 
-- **[travel](./plugins/travel)** — adds `/trail-researcher` for deep, current, source-backed trail and route planning reports.
+- **[travel](./plugins/travel)** — adds `/trail-researcher` for deep, current, source-backed trail and route planning reports, and `/trek-simulator` to walk a real trek in 3D and render a flythrough film of it.
 
 - **[visuals](./plugins/visuals)** — adds `/codex-image-gen` for generating and post-processing images with the Codex CLI, `/remotion-videos` for trailers, promos and social clips rendered with Remotion, and `/photo-cutouts` for cutting people, animals and objects out of photos on your own computer.
 

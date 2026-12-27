@@ -1,7 +1,7 @@
 {
   "name": "travel",
-  "version": "1.1.0",
-  "description": "Deep research for named trails, treks, hikes, and routes, producing comprehensive, current, source-backed planning reports.",
+  "version": "1.2.0",
+  "description": "Trails, treks, hikes and routes: comprehensive, current, source-backed planning reports, and a realistic 3D simulator and flythrough film of the route on the real terrain.",
   "author": {
     "name": "Asaf Mor"
   }
