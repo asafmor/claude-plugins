@@ -1,0 +1,23 @@
+# One trek. Every key is explained in the skill's references/trek-yaml.md. This example is the W Trek in Patagonia with invented dates.
+title: W Trek
+subtitle: Torres del Paine, Patagonia.
+timezone: America/Punta_Arenas      # for sun, clock and dates
+
+# Every point a leg uses, and every point worth a label. at: [latitude, longitude]
+# kind: stay (you sleep here), camp, hut, pass, spot (viewpoint, summit), stop (bus, pier, station), escape (way out)
+places:
+  - {name: Laguna Amarga, at: [-50.97740, -72.74235], kind: stop, sub: Park entrance}
+  - {name: Refugio Torre Central, at: [-50.96564, -72.86598], kind: stay, sub: First night, text: "Below the towers, at the end of the road."}
+  - {name: Refugio Chileno, at: [-50.95725, -72.91065], kind: hut, sub: "Day 1, in the Ascencio valley"}
+  - {name: Base of the Towers, at: [-50.94267, -72.94966], kind: spot, sub: Highlight of day 1, text: "A grey-green lake under three granite towers."}
+  - {name: Refugio Los Cuernos, at: [-51.02385, -72.98537], kind: stay, sub: Second night}
+
+# In walking order. Routes come from OpenStreetMap paths through from, via and to; track: takes a line from a GPX file instead
+legs:
+  - {mode: bus, from: Laguna Amarga, to: Refugio Torre Central, start: 2027-01-10 14:30, minutes: 25, title: Shuttle bus}
+  - {day: 1, from: Refugio Torre Central, to: Refugio Torre Central, via: [Refugio Chileno, Base of the Towers, Refugio Chileno], start: 2027-01-11 08:00, minutes: 540, stops: [{at: Base of the Towers, label: Lunch at the lake, minutes: 60}]}
+  - {day: 2, from: Refugio Torre Central, to: Refugio Los Cuernos, start: 2027-01-12 09:00}
+
+look:
+  treeline: 700
+  trees: [[9000, {leaf: 1}]]      # southern beech up to the treeline

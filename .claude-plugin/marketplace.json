@@ -13,7 +13,7 @@
     {
       "name": "travel",
       "source": "./plugins/travel",
-      "description": "Deep research for named trails, treks, hikes, and routes, producing comprehensive, current, source-backed planning reports."
+      "description": "Trails, treks, hikes and routes: comprehensive, current, source-backed planning reports, and a realistic 3D simulator and flythrough film of the route on the real terrain."
     },
     {
       "name": "visuals",

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Trek</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23223' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='m3 26 9-16 5 8 3-5 9 13z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body class="intro">
+    <div id="labels" aria-hidden="true"></div>
+    <main id="hud">
+      <section id="now" aria-live="off">
+        <h1 id="n-title"></h1>
+        <p id="n-sub"></p>
+        <div class="clock"><span class="num" id="n-time"></span><small id="n-date"></small></div>
+        <dl id="facts">
+          <div>
+            <dd class="num" id="f-alt"></dd>
+            <dt>Altitude</dt>
+          </div>
+          <div>
+            <dd class="num" id="f-km"></dd>
+            <dt>Walked today</dt>
+          </div>
+          <div>
+            <dd class="num" id="f-grade"></dd>
+            <dt>Slope</dt>
+          </div>
+        </dl>
+      </section>
+      <aside id="rail">
+        <div class="group" role="group" aria-label="Camera">
+          <button data-cam="follow" title="Follow the hiker (C cycles)">
+            <svg viewBox="0 0 16 16">
+              <circle cx="8" cy="4" r="2.2" />
+              <path d="M4 14c0-3.4 1.6-5.5 4-5.5s4 2.1 4 5.5" /></svg
+            ><span>Follow</span>
+          </button>
+          <button data-cam="eyes" title="See what the hiker sees">
+            <svg viewBox="0 0 16 16">
+              <path d="M1.5 8S4 3.6 8 3.6 14.500 8 14.500 8 12 12.400 8 12.400 1.500 8 1.500 8Z" />
+              <circle cx="8" cy="8" r="1.900" /></svg
+            ><span>Eyes</span>
+          </button>
+          <button data-cam="free" title="Fly anywhere">
+            <svg viewBox="0 0 16 16">
+              <path
+                d="M8 1.500v13M1.500 8h13M8 1.500 6 3.500M8 1.500l2 2M8 14.500l-2-2M8 14.500l2-2M1.500 8l2-2M1.500 8l2 2M14.500 8l-2-2M14.500 8l-2 2"
+              /></svg
+            ><span>Free</span>
+          </button>
+          <button data-cam="film" title="Directed camera">
+            <svg viewBox="0 0 16 16">
+              <rect x="1.500" y="4" width="9" height="8" rx="1.300" />
+              <path d="m10.500 7 4-2.200v6.400l-4-2.200" /></svg
+            ><span>Film</span>
+          </button>
+        </div>
+        <div class="group" role="group" aria-label="Panels">
+          <button data-sheet="layers" aria-pressed="false" title="Map layers">
+            <svg viewBox="0 0 16 16">
+              <path d="m8 1.800 6.300 3.300L8 8.400 1.700 5.100zM1.700 8 8 11.300 14.300 8M1.700 10.900 8 14.200l6.300-3.300" /></svg
+            ><span>Layers</span>
+          </button>
+          <button data-sheet="light" aria-pressed="false" title="Sun and clouds">
+            <svg viewBox="0 0 16 16">
+              <circle cx="8" cy="8" r="3" />
+              <path d="M8 1v1.500M8 13.500V15M1 8h1.500M13.500 8H15M3 3l1.100 1.100M11.900 11.900 13 13M13 3l-1.100 1.100M4.100 11.900 3 13" /></svg
+            ><span>Light</span>
+          </button>
+          <button data-sheet="keys" aria-pressed="false" title="Controls (?)">
+            <svg viewBox="0 0 16 16">
+              <circle cx="8" cy="8" r="6.500" />
+              <path d="M6.200 6.200c.200-1.100 1-1.700 1.900-1.700 1.100 0 1.900.700 1.900 1.700 0 1.400-2 1.500-2 2.900M8 11.400v.1" /></svg
+            ><span>Controls</span>
+          </button>
+        </div>
+        <div class="sheet" id="layers">
+          <h2>Layers</h2>
+          <label>Huts and camps<input type="checkbox" data-lay="huts" checked /></label
+          ><label>Passes and viewpoints<input type="checkbox" data-lay="passes" checked /></label
+          ><label>Summits<input type="checkbox" data-lay="peaks" checked /></label
+          ><label>Lakes<input type="checkbox" data-lay="lakes" checked /></label
+          ><label>Transfers and towns<input type="checkbox" data-lay="transfer" checked /></label
+          ><label>Ways out<input type="checkbox" data-lay="escape" /></label
+          ><label>Route line<input type="checkbox" data-lay="trail" checked /></label>
+        </div>
+        <div class="sheet" id="light">
+          <h2>Light</h2>
+          <div class="row"><span>Time of day</span><output id="o-sun">Follows the trek</output></div>
+          <input type="range" id="r-sun" min="4.500" max="22" step="0.050" aria-label="Time of day" /><label
+            >Follow the trek clock<input type="checkbox" id="c-sun" checked
+          /></label>
+          <div class="row"><span>Clouds</span><output id="o-cloud"></output></div>
+          <input type="range" id="r-cloud" min="0" max="100" value="30" aria-label="Clouds" />
+        </div>
+        <div class="sheet" id="keys">
+          <h2>Controls</h2>
+          <dl>
+            <dt>Space</dt>
+            <dd>Play or pause</dd>
+            <dt>↑ ↓</dt>
+            <dd>Walk forward or back by hand. Hold Shift to hurry</dd>
+            <dt id="k-days">1 to 9</dt>
+            <dd>Jump to a day</dd>
+            <dt>+ −</dt>
+            <dd>Faster or slower</dd>
+            <dt>C</dt>
+            <dd>Next camera</dd>
+            <dt>Drag</dt>
+            <dd>Follow and Eyes: look around. Free: grab the ground</dd>
+            <dt>Right-drag</dt>
+            <dd>Free: orbit the point you grabbed</dd>
+            <dt>Wheel</dt>
+            <dd>Zoom, towards the cursor in Free</dd>
+            <dt>W A S D</dt>
+            <dd>Fly. Q and E go down and up, Shift is faster</dd>
+            <dt>Double-click</dt>
+            <dd>Fly to that spot</dd>
+            <dt>M</dt>
+            <dd>See the whole trek</dd>
+            <dt>H</dt>
+            <dd>Hide everything but the mountains</dd>
+          </dl>
+          <p class="src" id="src"></p>
+        </div>
+        <div class="sheet" id="info"></div>
+      </aside>
+      <section id="deck" aria-label="Timeline">
+        <canvas id="ridge" tabindex="0" role="slider" aria-label="Position on the trek" aria-valuemin="0" aria-valuemax="100"></canvas>
+        <div id="tip"></div>
+        <div id="bar">
+          <button id="play" aria-label="Play"></button>
+          <div class="seg" id="speeds" role="group" aria-label="Playback speed"></div>
+          <div class="seg" id="days" role="group" aria-label="Days"></div>
+          <div class="seg"><button id="b-all" title="M">Whole trek</button></div>
+          <div id="credit">
+            © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.
+            <button id="b-src">All map sources</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <section id="intro">
+      <h1></h1>
+      <p></p>
+      <small id="note"></small>
+      <div class="acts"><button class="btn" id="b-start">Start the trek</button><button class="btn alt" id="b-explore">Explore the map</button></div>
+      <div id="load"></div>
+    </section>
+    <div id="fail" role="alert"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
