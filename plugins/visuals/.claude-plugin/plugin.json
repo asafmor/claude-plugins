@@ -1,7 +1,7 @@
 {
   "name": "visuals",
-  "version": "1.3.0",
-  "description": "Visual media for coding agents: generate posters, social posts and web/game assets with the Codex CLI, build trailers, promos and social clips with Remotion, and cut people, animals and objects out of photos with local models.",
+  "version": "1.4.0",
+  "description": "Visual media for coding agents: generate posters, social posts and web/game assets with the Codex CLI, build trailers, promos and social clips with Remotion, cut people, animals and objects out of photos with local models, and turn floor plans into realistic 3D walkthroughs in the browser.",
   "author": {
     "name": "Asaf Mor"
   }

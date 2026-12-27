@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Example flat</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; font: 14px system-ui, sans-serif; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+  #help { position: fixed; left: 12px; bottom: 12px; padding: 8px 12px; border-radius: 8px; background: #fffc; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="help"><b>1</b> walk, <b>2</b> overview, <b>WASD</b> move, drag to look, <b>L</b> lamps <span id="info"></span></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
